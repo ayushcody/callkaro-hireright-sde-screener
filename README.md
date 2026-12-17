@@ -17,7 +17,7 @@ HireRight Tech cannot call every applicant for its Software Engineer role. The a
 
 | File | What it is |
 | --- | --- |
-| `agent/01-instructions.md` | The six prompt boxes, paste-ready, plus call initiation and termination settings. This is the agent. |
+| `agent/01-instructions.md` | The full prompt, paste-ready: one system prompt with six numbered sections, plus the call initiation and termination settings. This is the agent. |
 | `agent/02-post-call-variables.md` | The 19 post-call variables with type, extraction description and default, plus the post-call analysis prompt and the drop-off reasons. |
 | `agent/03-model-and-voice.md` | Language architecture, voice, transcriber, LLM and the settings that affect latency and turn-taking. |
 | `testing/04-test-plan.md` | The two submitted call scripts and the throwaway edge-case calls, with what each recording must show. |
@@ -44,11 +44,11 @@ Three named exits run off the top of Stage 1: **busy**, **wrong number**, **not 
 
 ## Design decisions
 
-### 1. Advanced mode, not Multi-Prompt and not Pathway
+### 1. One prompt with six numbered sections, not Multi-Prompt and not Pathway
 
-CallKaro gives four ways to organise a prompt: one box (Basic), six named boxes (Advanced), capabilities the model switches between (Multi-Prompt), and a node graph (Pathway).
+CallKaro's builder gives you one system prompt field, and the call structure comes from how that prompt is written. This one is written as six numbered sections: Role, Goal, Call flow, Guardrails, Language, and Data rules. A reviewer reads it in the order the call happens, and each rule stays visible as its own section instead of being buried at the end of a wall of text. The structure is in the prompt, not in the tool.
 
-This call is four linear stages with three exits at the top. There is no branch that changes what the rest of the call does. Advanced mode puts each stage and each rule in a named box a reviewer can read in order, and it keeps the guardrails visible as their own section instead of buried at the end of a wall of text.
+This call is four linear stages with three exits at the top. There is no branch that changes what the rest of the call does, which is exactly why a single readable prompt beats machinery here.
 
 Multi-Prompt would be the right choice if the call were long enough that reading the whole prompt on every turn cost real latency, or if the agent had to choose between genuinely different tasks mid-call. Here it adds a failure mode: a capability can be left mid-question, and "the agent switched to Closing while the applicant was answering question three" is a bug you cannot see until you listen to recordings. Pathway would be right if HR wanted different paths per answer, such as an automatic reject on a wrong graduation year. They did not ask for that, and a visual graph with eight nodes is harder for a hiring team to review than a prompt with eight numbered rules.
 
